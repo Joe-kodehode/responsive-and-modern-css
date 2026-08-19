@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Advanced CSS - Lesson 4</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ======================================================
+       NAVIGATION
+       ====================================================== -->
+
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="logo">Advanced CSS</div>
+
+        <nav>
+          <ul class="nav-links">
+            <li>
+              <a href="#fluid">Fluid CSS</a>
+            </li>
+
+            <li>
+              <a href="#containers">Container Queries</a>
+            </li>
+
+            <li>
+              <a href="#has">:has()</a>
+            </li>
+
+            <li>
+              <a href="#layers">@layer</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ======================================================
+         HERO
+         ====================================================== -->
+
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">LESSON 4</p>
+
+          <h1 class="hero-title">Modern CSS</h1>
+
+          <p class="hero-description">
+            In this lesson we're going beyond the basic CSS properties you've
+            already learned. We'll look at ways to make CSS more fluid,
+            responsive, reusable and easier to manage.
+          </p>
+        </div>
+      </section>
+
+      <!-- ======================================================
+         SECTION 1 — FLUID CSS
+         ====================================================== -->
+
+      <section id="fluid" class="section">
+        <div class="container">
+          <p class="eyebrow">01 — FLUID CSS</p>
+
+          <h2 class="section-title">clamp(), min() & max()</h2>
+
+          <p class="section-intro">
+            Responsive websites don't always need a breakpoint for every change
+            in size. CSS can calculate values dynamically.
+          </p>
+
+          <!-- CLAMP -->
+
+          <div class="example">
+            <div class="example-content">
+              <h3>clamp()</h3>
+
+              <p>
+                <strong>clamp()</strong> allows a value to grow and shrink while
+                still having a minimum and maximum limit.
+              </p>
+
+              <pre><code>font-size: clamp(2rem, 5vw, 5rem);</code></pre>
+
+              <p>The three values are:</p>
+
+              <ul>
+                <li><strong>2rem</strong> — minimum</li>
+
+                <li><strong>5vw</strong> — preferred value</li>
+
+                <li><strong>5rem</strong> — maximum</li>
+              </ul>
+            </div>
+
+            <div class="demo-box">
+              <h3 class="fluid-heading">Resize me!</h3>
+
+              <p>My font size changes with the viewport.</p>
+            </div>
+          </div>
+
+          <!-- MIN -->
+
+          <div class="example">
+            <div class="example-content">
+              <h3>min()</h3>
+
+              <p>
+                <strong>min()</strong> returns the smallest value from the
+                values we give it.
+              </p>
+
+              <pre><code>width: min(90%, 1200px);</code></pre>
+
+              <p>
+                This means: "Make the element 90% wide, but never let it become
+                wider than 1200px."
+              </p>
+            </div>
+
+            <div class="demo-box min-demo">
+              <p>This box uses:</p>
+
+              <code> width: min(90%, 500px); </code>
+            </div>
+          </div>
+
+          <!-- MAX -->
+
+          <div class="example">
+            <div class="example-content">
+              <h3>max()</h3>
+
+              <p>
+                <strong>max()</strong> does the opposite. It returns the largest
+                value.
+              </p>
+
+              <pre><code>padding: max(20px, 5vw);</code></pre>
+
+              <p>
+                This guarantees that our padding will never be smaller than
+                20px.
+              </p>
+            </div>
+
+            <div class="demo-box max-demo">
+              <p>Resize the browser.</p>
+
+              <p>My padding changes, but never goes below 20px.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+         SECTION 2 — CONTAINER QUERIES
+         ====================================================== -->
+
+      <section id="containers" class="section section-alt">
+        <div class="container">
+          <p class="eyebrow">02 — RESPONSIVE COMPONENTS</p>
+
+          <h2 class="section-title">Container Queries</h2>
+
+          <p class="section-intro">
+            Media queries respond to the size of the viewport. Container queries
+            allow a component to respond to the amount of space available to
+            that component.
+          </p>
+
+          <div class="comparison">
+            <div class="comparison-box">
+              <h3>Media Query</h3>
+
+              <pre><code>@media (min-width: 700px) {
+  .card {
+    ...
+  }
+}</code></pre>
+
+              <p>The browser asks:</p>
+
+              <blockquote>"How wide is the viewport?"</blockquote>
+            </div>
+
+            <div class="comparison-box">
+              <h3>Container Query</h3>
+
+              <pre><code>@container (min-width: 500px) {
+  .card {
+    ...
+  }
+}</code></pre>
+
+              <p>The component asks:</p>
+
+              <blockquote>"How much space do I have?"</blockquote>
+            </div>
+          </div>
+
+          <h3 class="subheading">A practical example</h3>
+
+          <p>
+            Our card grid below is a container. The cards can therefore respond
+            to the width of the grid rather than the browser window.
+          </p>
+
+          <pre><code>.card-grid {
+  container-type: inline-size;
+}</code></pre>
+
+          <p>Then we can write:</p>
+
+          <pre><code>@container (min-width: 500px) {
+  .card {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+  }
+}</code></pre>
+
+          <!-- CARD GRID -->
+
+          <div class="card-grid">
+            <!-- CARD 1 -->
+
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/300?random=1"
+                alt="Example landscape"
+              />
+
+              <div class="card-content">
+                <h3>Container Query</h3>
+
+                <p>
+                  When this card has enough space, the image and content sit
+                  beside each other.
+                </p>
+              </div>
+            </article>
+
+            <!-- CARD 2 -->
+
+            <article class="card">
+              <div class="card-content">
+                <h3>No Image</h3>
+
+                <p>
+                  This card doesn't contain an image. We'll use :has() later to
+                  detect that.
+                </p>
+              </div>
+            </article>
+
+            <!-- CARD 3 -->
+
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/300?random=2"
+                alt="Example landscape"
+              />
+
+              <div class="card-content">
+                <h3>Responsive Component</h3>
+
+                <p>Resize the browser and watch the card layout change.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+         SECTION 3 — :HAS()
+         ====================================================== -->
+
+      <section id="has" class="section">
+        <div class="container">
+          <p class="eyebrow">03 — ADVANCED SELECTORS</p>
+
+          <h2 class="section-title">:has()</h2>
+
+          <p class="section-intro">
+            :has() allows us to select an element based on what it contains.
+          </p>
+
+          <div class="explanation">
+            <h3>The problem</h3>
+
+            <p>Normally, CSS lets us select something inside an element:</p>
+
+            <pre><code>.card img {
+  border-radius: 10px;
+}</code></pre>
+
+            <p>
+              But what if we want to select the
+              <strong>card</strong> because it contains an image?
+            </p>
+
+            <p>That's where <strong>:has()</strong> comes in.</p>
+
+            <pre><code>.card:has(img) {
+  border-color: blue;
+}</code></pre>
+
+            <p>Read this as:</p>
+
+            <blockquote>"Select .card if it contains an img."</blockquote>
+          </div>
+
+          <!-- HAS DEMO -->
+
+          <div class="has-demo">
+            <article class="has-card">
+              <h3>Card with image</h3>
+
+              <img src="https://picsum.photos/400/200?random=3" alt="Example" />
+
+              <p>This card contains an image.</p>
+            </article>
+
+            <article class="has-card">
+              <h3>Card without image</h3>
+
+              <p>This card doesn't contain an image.</p>
+            </article>
+          </div>
+
+          <p>
+            We can also combine <strong>:has()</strong>
+            with other selectors.
+          </p>
+
+          <pre><code>.card:not(:has(img)) {
+  background: #f5f5f5;
+}</code></pre>
+
+          <!-- FORM -->
+
+          <div class="form-card">
+            <h3>:has() + Form Validation</h3>
+
+            <p>
+              Try entering an invalid email address, then fix it and watch the
+              form change.
+            </p>
+
+            <form>
+              <div class="form-field">
+                <label for="name"> Name </label>
+
+                <input
+                  id="name"
+                  type="text"
+                  required
+                  placeholder="Enter your name"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="email"> Email </label>
+
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <button class="button" type="submit">Submit</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+         SECTION 4 — CASCADE LAYERS
+         ====================================================== -->
+
+      <section id="layers" class="section section-alt">
+        <div class="container">
+          <p class="eyebrow">04 — CSS ARCHITECTURE</p>
+
+          <h2 class="section-title">Cascade Layers</h2>
+
+          <p class="section-intro">
+            As CSS projects become larger, managing the cascade and specificity
+            becomes increasingly difficult. Cascade layers give us a way to
+            organize CSS into priority groups.
+          </p>
+
+          <div class="explanation">
+            <h3>The problem</h3>
+
+            <p>Imagine we have lots of CSS:</p>
+
+            <pre><code>button {
+  background: blue;
+}
+
+.button {
+  background: red;
+}
+
+nav .button {
+  background: green;
+}
+
+#header nav .button {
+  background: purple;
+}</code></pre>
+
+            <p>
+              Developers can end up increasing specificity just to make their
+              CSS win.
+            </p>
+
+            <p>
+              This can lead to what is sometimes called a
+              <strong>specificity war</strong>.
+            </p>
+
+            <h3>The solution: @layer</h3>
+
+            <p>We can divide our CSS into layers:</p>
+
+            <pre><code>@layer reset, base, components, utilities;</code></pre>
+
+            <p>Think of these layers as different levels of priority:</p>
+
+            <div class="layer-diagram">
+              <div>Reset</div>
+
+              <span>↓</span>
+
+              <div>Base</div>
+
+              <span>↓</span>
+
+              <div>Components</div>
+
+              <span>↓</span>
+
+              <div>Utilities</div>
+            </div>
+
+            <p>
+              The order matters. Later layers have higher priority than earlier
+              layers.
+            </p>
+
+            <h3>Example</h3>
+
+            <pre><code>@layer base {
+
+  button {
+    background: blue;
+  }
+
+}
+
+@layer components {
+
+  .special-button {
+    background: red;
+  }
+
+}</code></pre>
+
+            <p>
+              Even though <code>button</code> is less specific than
+              <code>.special-button</code>, the
+              <strong>components</strong> layer comes after
+              <strong>base</strong>.
+            </p>
+
+            <p>
+              This gives us a predictable way to organize large CSS projects.
+            </p>
+          </div>
+
+          <div class="layer-demo">
+            <h3>A practical CSS architecture</h3>
+
+            <pre><code>@layer reset, base, components, utilities;
+
+@layer reset {
+  /* Browser normalization */
+}
+
+@layer base {
+  /* Body, headings, links */
+}
+
+@layer components {
+  /* Cards, buttons, navbars */
+}
+
+@layer utilities {
+  /* .hidden, .text-center, etc. */
+}</code></pre>
+
+            <button class="button">Example Button</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+         FINAL COMBINATION
+         ====================================================== -->
+
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">PUTTING IT TOGETHER</p>
+
+          <h2 class="section-title">Modern CSS Components</h2>
+
+          <p class="section-intro">
+            The real power comes from combining these techniques rather than
+            using them in isolation.
+          </p>
+
+          <div class="dashboard">
+            <article class="dashboard-card">
+              <img
+                src="https://picsum.photos/300/200?random=10"
+                alt="Modern CSS"
+              />
+
+              <div>
+                <h3>Fluid</h3>
+
+                <p>Uses clamp() so typography can scale smoothly.</p>
+              </div>
+            </article>
+
+            <article class="dashboard-card">
+              <div>
+                <h3>Responsive</h3>
+
+                <p>
+                  Uses container queries so the component responds to its own
+                  space.
+                </p>
+              </div>
+            </article>
+
+            <article class="dashboard-card">
+              <div>
+                <h3>Intelligent Selectors</h3>
+
+                <p>Uses :has() to style components based on their contents.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+         RECAP
+         ====================================================== -->
+
+      <section class="section recap">
+        <div class="container">
+          <div class="recap-card">
+            <p class="eyebrow">FINAL RECAP</p>
+
+            <h2>What did we learn?</h2>
+
+            <div class="recap-grid">
+              <div>
+                <h3>clamp()</h3>
+
+                <p>Fluid values with limits.</p>
+              </div>
+
+              <div>
+                <h3>min() / max()</h3>
+
+                <p>Let CSS calculate responsive values.</p>
+              </div>
+
+              <div>
+                <h3>Container Queries</h3>
+
+                <p>Components respond to their available space.</p>
+              </div>
+
+              <div>
+                <h3>:has()</h3>
+
+                <p>Select elements based on their contents.</p>
+              </div>
+
+              <div>
+                <h3>@layer</h3>
+
+                <p>Organize CSS and control the cascade.</p>
+              </div>
+            </div>
+
+            <hr />
+
+            <p class="final-message">
+              The goal of advanced CSS isn't to use as many CSS features as
+              possible. It's to write CSS that is more
+              <strong>responsive</strong>, <strong>predictable</strong>,
+              <strong>reusable</strong> and <strong>maintainable</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
